@@ -7,3 +7,4 @@ export interface Person {
   motherName: string | null;
   slug: string;
 }
+ 
