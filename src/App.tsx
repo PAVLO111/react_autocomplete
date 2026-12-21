@@ -10,15 +10,13 @@ function filterFunction(people: Person[], query: string): Person[] {
   return people.filter(person => person.name.includes(normalazedQuery));
 }
 
-type Props = {
-  people: Person[];
-};
-
 export const App: React.FC = () => {
   const { name, born, died } = peopleFromServer[0];
   const [query, setQuery] = useState('');
+
   // const filteredPeople = filterFunction(people, query);
   const filteredPeople = filterFunction(peopleFromServer, query);
+  // export const filteredPeople = filterFunction(peopleFromServer, query);
 
   return (
     <div className="container">
@@ -40,9 +38,9 @@ export const App: React.FC = () => {
           </div>
 
           <div className="dropdown-menu" role="menu" data-cy="suggestions-list">
-            {/* <Autocomplete people={filteredPeople} /> */}
+            <Autocomplete people={filteredPeople} />
 
-            <div className="dropdown-content">
+            {/* <div className="dropdown-content">
               {filteredPeople.map(person => (
                 <div
                   key={person.name}
@@ -52,7 +50,7 @@ export const App: React.FC = () => {
                   <p className="has-text-link">{person.name}</p>
                 </div>
               ))}
-            </div>
+            </div> */}
           </div>
         </div>
 

@@ -1,10 +1,13 @@
-import { filteredPeople } from '../App';
 import { Person } from '../types/Person';
 
-export const Autocomplete = () => {
+type Props = {
+  people: Person[];
+};
+
+export const Autocomplete: React.FC<Props> = ({ people }) => {
   return (
     <div className="dropdown-content">
-      {filteredPeople.map(person: Person => (
+      {people.map(person => (
         <div
           key={person.name}
           className="dropdown-item"
