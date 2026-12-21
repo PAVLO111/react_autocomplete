@@ -1,9 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './App.scss';
 import { peopleFromServer } from './data/people';
+import { Person } from './types/Person';
+
+// const filteredPeople = (peopleFromServer: Person[]) => (
+//   peopleFromServer.filter(person => person.includes())
+// );
+
+function filterPeople(people: Person[], query: string): Person[] {
+  const normalazedQuery = query.toLowerCase();
+
+  return people.filter(person => person.name.includes(normalazedQuery));
+}
 
 export const App: React.FC = () => {
   const { name, born, died } = peopleFromServer[0];
+  const [query, setQuery] = useState('');
 
   return (
     <div className="container">
@@ -19,6 +31,8 @@ export const App: React.FC = () => {
               placeholder="Enter a part of the name"
               className="input"
               data-cy="search-input"
+              value={query}
+              onClick={e => setQuery(e.target.value)}
             />
           </div>
 
