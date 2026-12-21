@@ -5,18 +5,18 @@ import { Person } from './types/Person';
 import { Autocomplete } from './components/Autocomplete';
 
 function filterFunction(people: Person[], query: string): Person[] {
-  const normalazedQuery = query.toLowerCase();
+  const normalizedQuery = query.toLowerCase();
 
-  return people.filter(person => person.name.includes(normalazedQuery));
+  return people.filter(person =>
+    person.name.toLowerCase().includes(normalizedQuery),
+  );
 }
 
 export const App: React.FC = () => {
   const { name, born, died } = peopleFromServer[0];
   const [query, setQuery] = useState('');
 
-  // const filteredPeople = filterFunction(people, query);
   const filteredPeople = filterFunction(peopleFromServer, query);
-  // export const filteredPeople = filterFunction(peopleFromServer, query);
 
   return (
     <div className="container">
