@@ -2,6 +2,8 @@ import { Person } from '../types/Person';
 
 type Props = {
   people: Person[];
+  delay: number;
+  onSelected: string;
 };
 
 export const Autocomplete: React.FC<Props> = ({ people }) => {
