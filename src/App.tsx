@@ -4,6 +4,10 @@ import { peopleFromServer } from './data/people';
 import { Person } from './types/Person';
 import { Autocomplete } from './components/Autocomplete';
 
+import { Counter } from './components/Counter';
+import { Greetings } from './components/Greetings';
+
+
 export const App: React.FC = () => {
   const [selected, setSelected] = useState<Person | null>(null);
 
@@ -17,6 +21,8 @@ export const App: React.FC = () => {
         </h1>
 
         <Autocomplete people={peopleFromServer} onSelected={setSelected} />
+        <Counter />
+        <Greetings />
       </main>
     </div>
   );

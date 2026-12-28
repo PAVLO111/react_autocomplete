@@ -2,6 +2,22 @@ iframe {
   display: none;
 }
 
+body {
+  background-color: #291d58;
+}
+
+.button {
+  width: 250px;
+  margin-top: 25px;
+  background-color: #5c1818;
+}
+
+.button_greetings {
+  height: 40px;
+  margin-top: 15px;
+  background-color: #1d9621;
+}
+
 .dropdown-item {
   cursor: pointer;
 }
